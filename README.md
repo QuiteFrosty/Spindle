@@ -16,7 +16,28 @@ Nothing leaves your machine. The server listens on `127.0.0.1` only.
 
 ---
 
-## Quick start
+## Download
+
+Ready-to-run builds are on the [Releases page](https://github.com/QuiteFrosty/Spindle/releases/latest):
+
+| System | File | Notes |
+|---|---|---|
+| Windows 10/11 (64-bit) | `Spindle-windows-x64.zip` | FFmpeg included. Install [ImgBurn](https://www.imgburn.com/) to burn. |
+| macOS (Apple silicon) | `Spindle-macos-arm64.tar.gz` | Needs `brew install ffmpeg`. Burns with the built-in `drutil`. |
+| Linux (x86-64) | `Spindle-linux-x64.tar.gz` | FFmpeg included. `sudo apt install cdrdao xorriso` to burn. |
+
+Unpack it and start **Spindle** (`Spindle.exe` on Windows). A small console window opens and your browser shows
+the app; close the window to quit. Each download has a `README-FIRST.txt` with the details, including the
+one-time `xattr` step for unsigned apps on macOS.
+
+The builds aren't code-signed, so Windows SmartScreen asks you to confirm (**More info → Run anyway**) and
+macOS blocks the first launch until you clear the quarantine flag.
+
+There's also a website for Spindle in [`site/`](site/) (see [The website](#the-website)).
+
+---
+
+## Quick start (from source)
 
 You need **Python 3.11+**, **Node 20+** and **FFmpeg** (on your `PATH`).
 
@@ -91,7 +112,7 @@ Environment variables:
 
 | Variable | Meaning |
 |---|---|
-| `SPINDLE_DATA` | where the database, uploads, caches and burn folders live (default `./data`) |
+| `SPINDLE_DATA` | where the database, uploads, caches and burn folders live (default `./data` from source; in the downloaded app `%APPDATA%\Spindle`, `~/Library/Application Support/Spindle` or `~/.local/share/spindle`) |
 | `SPINDLE_SIMULATE_BURNER=1` | use the simulated drive |
 | `SPINDLE_BURNER` | force `cdrdao`, `imgburn`, `drutil`, `export` or `simulated` |
 | `SPINDLE_FRONTEND` | folder of a built frontend to serve (default `frontend/dist`) |
@@ -170,7 +191,8 @@ API: all routes are under `/api` (for example `GET /api/discs`, `POST /api/discs
   `/discs/{id}/art/pdf` server endpoint. This keeps the fonts, filters and textures pixel-identical.
 - **Verify** for Audio CDs reads the disc's table of contents back and compares every track's length; MP3
   discs are verified with checksums (`xorriso -check_md5`). Spindle doesn't re-rip audio for a bit-exact comparison.
-- The **Tauri desktop wrapper** is not included yet; run the `spindle` command, which opens your browser.
+- The **Tauri desktop wrapper** is not included. Instead, the release builds bundle the Python server and the
+  web app into one program (PyInstaller) that opens your browser.
 - Burning has been tested against the tools' documented output and with the simulated drive. Real-drive
   quirks may still need tuning; the burner log is shown on the Burn page.
 
@@ -178,3 +200,90 @@ API: all routes are under `/api` (for example `GET /api/discs`, `POST /api/discs
 
 The bundled fonts are under the SIL Open Font License or the Apache 2.0 license. See
 `frontend/public/fonts/README.md`.
+
+---
+
+## Making a release
+
+GitHub Actions builds the downloadable apps for you ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
+
+**Start a release** in either of two ways:
+
+- Push a version tag:
+
+  ```bash
+  git tag v0.2.0
+  ```
+
+  ```bash
+  git push origin v0.2.0
+  ```
+
+- Or open **Actions → Release → Run workflow**, type the version (for example `0.2.0`) and run it.
+
+The workflow builds Spindle on Windows, macOS and Linux. Each build is started and checked before it's packed:
+the server has to answer and serve the web app. Then it publishes a GitHub Release named `v0.2.0` with the three
+files and notes generated from the commits. A version with a hyphen (such as `0.3.0-beta.1`), or ticking
+*pre-release*, makes a pre-release, which doesn't replace "latest".
+
+Pull requests that change the packaging run the same builds without publishing. The zips are attached to the
+workflow run as artifacts, so you can try them first. A separate CI workflow
+([`ci.yml`](.github/workflows/ci.yml)) runs the backend and frontend tests on every push to `main` and every
+pull request.
+
+Things to know:
+
+- **Private repository:** release files can only be downloaded by people who can see the repository. For
+  public downloads (including the website's buttons), make the repository public.
+- **Actions minutes:** builds are free on public repositories. On private ones, they use your monthly Actions
+  minutes, and macOS and Windows minutes count several times more than Linux minutes.
+- **FFmpeg:** the Windows and Linux builds include a static FFmpeg from
+  [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) (GPL; its license is in `bin/LICENSE.txt`
+  inside the app). The macOS build uses the FFmpeg you install with Homebrew.
+- **Mac:** builds are for Apple silicon only. Intel Mac users can run from source.
+
+### Building the app on your own computer
+
+```bash
+cd backend
+.venv/bin/pip install pyinstaller
+```
+
+```bash
+.venv/bin/python ../packaging/build.py --smoke
+```
+
+This writes `packaging/dist/Spindle-<os>-<arch>.zip` (or `.tar.gz`). Options: `--version 1.2.3`,
+`--ffmpeg DIR` (a folder with `ffmpeg`/`ffprobe` to bundle), `--skip-frontend` (reuse `frontend/dist`) and
+`--smoke` (start the built app and check it answers). `packaging/make_icons.py` draws the app icon.
+
+---
+
+## The website
+
+[`site/`](site/) is a static website for Spindle: what it does, screenshots, why it runs on your computer,
+downloads and an FAQ. It has no build step: plain HTML, CSS and a small script.
+
+**Cloudflare Pages** has two kinds of project, and you can't change a project from one kind to the other:
+
+- **Connected to GitHub** (*Import an existing Git repository*): in the project's *Settings → Build*, set the
+  values below. Every push to `main` then redeploys the site by itself.
+
+  | Setting | Value |
+  |---|---|
+  | Production branch | `main` |
+  | Framework preset | None |
+  | Build command | *(leave empty)* |
+  | Build output directory | `site` |
+
+- **Uploaded by hand** (*Direct Upload*, drag and drop): open the project, choose *Create deployment*, and drop
+  the `site` folder (or a zip of it). Repeat that whenever the site changes. For automatic deploys, create a new
+  project connected to GitHub instead. It gets a new `*.pages.dev` address unless you add your own domain.
+
+`site/_headers` sets caching and security headers, and `site/404.html` is the not-found page.
+
+The download buttons point at `releases/latest/download/<file>` on GitHub, so they always give the newest
+release without editing the site. The page also asks GitHub's API for the latest version number and file sizes;
+if that fails (for example while the repository is private), the buttons still work for anyone who can see the
+releases. The repository name appears in `site/index.html` and `site/main.js` (`REPO`); change both if it moves.
+The screenshots in `site/img/` were taken from the real app with demo music.
