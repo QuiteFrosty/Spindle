@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_400Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter_700Bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("/fonts/ArchivoBlack_400Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/SpaceMono_400Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url("/fonts/PermanentMarker_400Regular.ttf") format("truetype"); font-display: swap; }
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Inter", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-marker: "Permanent Marker", cursive;
+  --color-ink: #121110;
+  --color-panel: #1a1917;
+  --color-panel2: #22201d;
+  --color-line: #322f2a;
+  --color-text: #ece6da;
+  --color-muted: #9b9384;
+  --color-faint: #6b655a;
+  --color-burn: #ff7a45;
+  --color-burn2: #ff9b6b;
+  --color-teal: #6ec5b8;
+  --color-good: #8bc34a;
+  --color-warn: #f2c14e;
+  --color-bad: #e5534b;
+  --color-paper: #f1ead9;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+* { scrollbar-width: thin; scrollbar-color: #3a3631 transparent; }
+input, select, textarea, button { font: inherit; color: inherit; }
+::selection { background: #ff7a4566; }
+
+.field {
+  background: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 5px 8px;
+  outline: none;
+  min-width: 0;
+}
+.field:focus { border-color: var(--color-burn); }
+select.field { padding-right: 4px; }
+input[type="range"] { accent-color: var(--color-burn); }
+input[type="checkbox"] { accent-color: var(--color-burn); }
+input[type="color"] { width: 28px; height: 24px; padding: 0; border: 1px solid var(--color-line); border-radius: 4px; background: none; cursor: pointer; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 2px; }
+
+.spin-slow { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.stripes {
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 8px, transparent 8px 16px);
+  background-size: 22px 22px;
+  animation: stripes 1s linear infinite;
+}
+@keyframes stripes { to { background-position: 22px 0; } }
