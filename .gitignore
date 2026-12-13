@@ -15,3 +15,9 @@ frontend/test-results/
 data/
 
 .DS_Store
+
+# written by packaging/build.py
+backend/spindle/_build_version.py
+packaging/build/
+packaging/dist/
+*.spec

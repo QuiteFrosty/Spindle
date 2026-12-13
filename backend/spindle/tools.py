@@ -10,8 +10,16 @@ import sys
 from pathlib import Path
 
 
+from . import config
+
+
 @functools.cache
 def which(name: str) -> str | None:
+    # Programs bundled with the packaged app (a known-good FFmpeg) win over the system PATH.
+    for d in config.bundled_bin_dirs():
+        found = shutil.which(name, path=str(d))
+        if found:
+            return found
     return shutil.which(name)
 
 

@@ -1,0 +1,165 @@
+name: Release
+
+# Builds the ready-to-run app for Windows, macOS and Linux.
+#  - Push a tag like v0.2.0, or use "Run workflow" in the Actions tab and type a
+#    version: the builds are published as a GitHub Release.
+#  - Pull requests that change the packaging only build and smoke-test them.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.2.0"
+        required: true
+      prerelease:
+        description: "Mark as a pre-release"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "packaging/**"
+      - ".github/workflows/release.yml"
+      - "backend/spindle/cli.py"
+      - "backend/spindle/config.py"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            ffmpeg: ffmpeg-master-latest-win64-gpl.zip
+          - name: macOS (Apple Silicon)
+            os: macos-latest
+            ffmpeg: ""
+          - name: Linux
+            # built on the older Ubuntu so the app runs on more Linux versions
+            os: ubuntu-22.04
+            ffmpeg: ffmpeg-master-latest-linux64-gpl.tar.xz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the version
+        id: version
+        shell: bash
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            v="$VERSION_INPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            v="${GITHUB_REF_NAME}"
+          else
+            v="0.0.0-pr${{ github.event.number }}"
+          fi
+          v="${v#v}"
+          if ! echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
+            echo "::error::'$v' is not a version like 1.2.3"; exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install build tools
+        run: pip install -e backend pyinstaller
+
+      - name: Download FFmpeg to bundle
+        if: matrix.ffmpeg != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
+          mkdir -p ffmpeg-dl && cd ffmpeg-dl
+          curl -fsSL --retry 4 -o "${{ matrix.ffmpeg }}" "$base/${{ matrix.ffmpeg }}"
+          if curl -fsSL --retry 4 -o checksums.sha256 "$base/checksums.sha256"; then
+            grep " ${{ matrix.ffmpeg }}\$" checksums.sha256 | sha256sum -c -
+          else
+            echo "::warning::No checksum file published for FFmpeg; skipping verification"
+          fi
+          case "${{ matrix.ffmpeg }}" in
+            *.zip) unzip -q "${{ matrix.ffmpeg }}" ;;
+            *) tar xf "${{ matrix.ffmpeg }}" ;;
+          esac
+          dir=$(dirname "$(find . -path '*/bin/ffmpeg*' -type f | head -1)")
+          cp "$dir"/../LICENSE.txt "$dir"/ 2>/dev/null || true
+          p="$PWD/$dir"
+          if command -v cygpath >/dev/null; then p="$(cygpath -w "$p")"; fi  # Windows path for Python
+          echo "FFMPEG_DIR=$p" >> "$GITHUB_ENV"
+          "$dir"/ffmpeg -hide_banner -version | head -1
+
+      - name: Build and smoke-test the app
+        shell: bash
+        run: |
+          args=(--version "${{ steps.version.outputs.version }}" --smoke)
+          if [ -n "${FFMPEG_DIR:-}" ]; then args+=(--ffmpeg "$FFMPEG_DIR"); fi
+          python packaging/build.py "${args[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spindle-${{ matrix.os }}
+          path: packaging/dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish the release
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_INPUT: ${{ inputs.version }}
+          PRERELEASE_INPUT: ${{ inputs.prerelease }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            v="$VERSION_INPUT"; tag="v${v#v}"
+          else
+            tag="${GITHUB_REF_NAME}"
+          fi
+          v="${tag#v}"
+          cat > notes.md <<NOTES
+          ## Download
+
+          | System | File |
+          |---|---|
+          | Windows 10/11 (64-bit) | **Spindle-windows-x64.zip** (FFmpeg included) |
+          | macOS (Apple Silicon) | **Spindle-macos-arm64.tar.gz** (needs \`brew install ffmpeg\`) |
+          | Linux (64-bit) | **Spindle-linux-x64.tar.gz** (FFmpeg included) |
+
+          Unzip it and open **Spindle** (Spindle.exe on Windows). Your browser opens the app; keep the small
+          window open while you use it. \`README-FIRST.txt\` inside explains burners and the one-time macOS step.
+          The app isn't code-signed yet, so Windows SmartScreen may ask you to confirm ("More info" → "Run anyway").
+
+          NOTES
+          flags=(--title "Spindle $v" --notes-file notes.md --generate-notes)
+          if [ "${PRERELEASE_INPUT:-false}" = "true" ] || [[ "$v" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$tag" assets/* --target "$GITHUB_SHA" "${flags[@]}"
