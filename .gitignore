@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+*.tsbuildinfo
+
+# Spindle runtime data (database, uploads, caches, burn folders)
+data/
+
+.DS_Store
