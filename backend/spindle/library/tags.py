@@ -170,7 +170,7 @@ def read(path: Path) -> AudioInfo:
         br = getattr(i, "bitrate", None)
         info.bitrate_kbps = int(round(br / 1000)) if br else None
         codec = getattr(i, "codec", None)
-        info.codec = str(codec) if codec else type(i).__name__.replace("Info", "").replace("Stream", "").lower()
+        info.codec = str(codec) if codec else (type(i).__name__.replace("Info", "").replace("Stream", "").lower() or fmt)
         if fmt == "m4a":
             info.lossless = str(codec or "").startswith("alac")
             if not info.lossless:

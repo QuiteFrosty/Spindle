@@ -40,7 +40,7 @@ FORMATS = [
 NOTES = [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 440.0]
 
 
-def cover_art(seed: int, size: int = 600) -> bytes:
+def cover_art(seed: int, size: int = 1200) -> bytes:
     rnd = random.Random(seed)
     hue = rnd.random()
 
@@ -59,9 +59,6 @@ def cover_art(seed: int, size: int = 600) -> bytes:
         x, y = rnd.randint(0, size), rnd.randint(0, size)
         d.ellipse([x - r, y - r, x + r, y + r], fill=col(hue + rnd.uniform(0.3, 0.6), 0.6, rnd.uniform(0.6, 1)))
     img = img.filter(ImageFilter.GaussianBlur(size / 60))
-    d = ImageDraw.Draw(img)
-    for i in range(0, size, size // 24):
-        d.line([(0, i), (size, i)], fill=col(hue, 0.3, 0.1), width=1)
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=88)
     return buf.getvalue()
