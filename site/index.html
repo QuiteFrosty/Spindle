@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spindle · Burn it. Design it. Shelve it.</title>
+  <meta name="description" content="Spindle is a free mix-CD studio for your computer. Build a playlist from your own music, even out the volume, design a jewel case that prints to the millimetre, and burn a disc that plays in any car.">
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spindle · Burn it. Design it. Shelve it.">
+  <meta property="og:description" content="A free mix-CD studio for your computer: build the playlist, design the case, burn the disc.">
+  <meta property="og:url" content="https://spindle-dk8.pages.dev/">
+  <meta property="og:image" content="https://spindle-dk8.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/ArchivoBlack_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Spindle home">
+      <img src="/favicon.svg" alt="" width="30" height="30">
+      <span>SPINDLE</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#local">Why it's an app</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Free · Windows · macOS · Linux</p>
+      <h1><span>Burn it.</span> <span>Design it.</span> <span class="hot">Shelve it.</span></h1>
+      <p class="lede">
+        Spindle is a mix-CD studio for your computer. Build a playlist from your own music,
+        even out the volume, design a jewel case that prints to the millimetre, and burn a disc
+        that plays in any car stereo.
+      </p>
+      <div class="cta">
+        <a class="btn btn-big" id="primary-download" href="#download">
+          <span id="primary-label">Download Spindle</span>
+        </a>
+        <a class="btn btn-ghost" href="#download" id="other-systems">All systems</a>
+      </div>
+      <p class="fineprint" id="release-line">Free download. No account, no uploads.</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc">
+        <div class="disc-label">
+          <span class="disc-title">Late Night Drive</span>
+          <span class="disc-date">December 2026</span>
+        </div>
+      </div>
+      <div class="case">
+        <img src="/img/cover-handwritten.webp" alt="" width="720" height="720">
+        <i class="case-hinge"></i>
+        <i class="case-glare"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <figure class="window window-hero">
+      <div class="window-bar"><i></i><i></i><i></i><span>Spindle · Art Studio</span></div>
+      <img src="/img/design.webp" width="2000" height="1250"
+           alt="The Spindle art studio with a handwritten-style front cover for a disc called Late Night Drive, the layer list on the left and colour palettes taken from the album art.">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ steps -->
+<section class="steps" aria-label="How it works">
+  <div class="wrap steps-row">
+    <div class="step">
+      <b>1</b>
+      <h3>Build</h3>
+      <p>Pick songs from your own files. The meter shows exactly how much disc is left.</p>
+    </div>
+    <div class="step">
+      <b>2</b>
+      <h3>Design</h3>
+      <p>Start from a template made from your playlist, then make the case your own.</p>
+    </div>
+    <div class="step">
+      <b>3</b>
+      <h3>Burn</h3>
+      <p>Print the insert at exact size and burn a disc that plays anywhere.</p>
+    </div>
+    <div class="step">
+      <b>∞</b>
+      <h3>Shelve</h3>
+      <p>Every disc stays on your shelf, ready to burn another copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ features -->
+<section id="features" class="features">
+
+  <article class="feature wrap">
+    <div class="feature-copy">
+      <p class="kicker">1 · Build</p>
+      <h2>Fill the disc to the second.</h2>
+      <p>
+        Add songs from the folders you already have. Spindle reads FLAC, MP3, AAC, ALAC, OGG, Opus,
+        WAV and AIFF, with their tags and album art, and never moves or changes your files.
+      </p>
+      <ul class="ticks">
+        <li><b>Exact capacity meter</b> for 74 and 80 minute CDs, or megabytes for MP3 CDs.</li>
+        <li><b>Quality badges</b> on every file, with a heads-up when a song comes from a lossy source.</li>
+        <li><b>Even volume.</b> Spindle measures each song's loudness and evens it out, either per track or as an album, for streaming (−14 LUFS) or the car (−11 LUFS). There's no squashing, just one gain per song.</li>
+        <li><b>Gapless mixes</b>, a trim editor with fades, and a preview that plays the last ten seconds of one song into the next.</li>
+      </ul>
+    </div>
+    <figure class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>Build</span></div>
+      <img src="/img/build.webp" width="2000" height="1102" loading="lazy"
+           alt="A 14-track playlist in Spindle's Build view. A capacity bar shows 47:58 used of 1:19:57, and each track shows its format and the volume change applied by leveling.">
+    </figure>
+  </article>
+
+  <article class="feature feature-flip wrap">
+    <div class="feature-copy">
+      <p class="kicker">2 · Design</p>
+      <h2>Design the whole case, not just a cover.</h2>
+      <p>
+        Spindle starts you from a template built from your playlist, with the title, the track list
+        and the album art already in place. From there it's a proper layout editor.
+      </p>
+      <ul class="ticks">
+        <li><b>Front, back, spines, booklet and disc face</b>, all at real size in millimetres.</li>
+        <li><b>A track list that fills itself in</b> and fits itself to the space, with columns and ruled lines.</li>
+        <li><b>Film looks and textures:</b> sun-bleached, duotone, halftone, grain, paper, scratches, light leaks and a coffee ring.</li>
+        <li><b>Palettes taken from your album art</b>, with colour pairs that stay readable.</li>
+        <li><b>Guides and warnings</b> for the trim, the bleed, the spine folds, blurry images and text that's too small to read.</li>
+      </ul>
+    </div>
+    <figure class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>Back + spines</span></div>
+      <img src="/img/design-back.webp" width="1794" height="1516" loading="lazy"
+           alt="The back tray card in Spindle's editor: a handwritten track list of 14 songs on lined paper, with the disc title running up both spines.">
+    </figure>
+  </article>
+
+  <div class="wrap covers-block">
+    <p class="kicker center">Five templates to start from</p>
+    <ul class="covers">
+      <li><img src="/img/cover-handwritten.webp" width="720" height="720" loading="lazy" alt="Handwritten template: the title written on lined notebook paper with a strip of tape."><span>Handwritten</span></li>
+      <li><img src="/img/cover-retro-burn.webp" width="720" height="720" loading="lazy" alt="Retro Burn template: a hand-labelled CD-R with a coffee ring."><span>Retro Burn</span></li>
+      <li><img src="/img/cover-collage.webp" width="720" height="720" loading="lazy" alt="Collage template: a grid of the songs' album art with a label strip."><span>Collage</span></li>
+      <li><img src="/img/cover-polaroid.webp" width="720" height="720" loading="lazy" alt="Polaroid template: a taped instant photo with a handwritten caption."><span>Polaroid</span></li>
+      <li class="covers-more"><span class="plus">+ Minimal</span><span>and anything you build yourself</span></li>
+    </ul>
+  </div>
+
+  <article class="feature wrap">
+    <div class="feature-copy">
+      <p class="kicker">See it, then print it</p>
+      <h2>Check it in 3D. Print it to the millimetre.</h2>
+      <p>
+        Turn the finished case around in a 3D jewel case and open the lid to see the disc inside.
+        Then print a PDF that cuts out at exactly the right size.
+      </p>
+      <ul class="ticks">
+        <li><b>US Letter or A4</b>, or one piece per page for a print shop.</li>
+        <li><b>3 mm bleed with crop and fold marks</b>, so the cut edge never shows white.</li>
+        <li><b>Crisp text</b> on every printer, because it's printed as shapes rather than fonts.</li>
+        <li><b>A test page with a ruler</b>, so you can check the size before using good paper.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure class="window">
+        <div class="window-bar"><i></i><i></i><i></i><span>3D preview</span></div>
+        <img src="/img/3d-open.webp" width="1982" height="1260" loading="lazy"
+             alt="The 3D preview with the jewel case open, showing the printed disc face inside.">
+      </figure>
+      <figure class="window">
+        <div class="window-bar"><i></i><i></i><i></i><span>Print &amp; export</span></div>
+        <img src="/img/print.webp" width="1360" height="1096" loading="lazy"
+             alt="The print dialog with front cover and back tray card selected, US Letter paper, crop and fold marks, and a reminder to print at 100 percent.">
+      </figure>
+    </div>
+  </article>
+
+  <article class="feature feature-flip wrap">
+    <div class="feature-copy">
+      <p class="kicker">3 · Burn</p>
+      <h2>Burn it right the first time.</h2>
+      <p>
+        Every song is converted to CD audio before the laser starts, so the drive never waits for
+        data halfway through a disc.
+      </p>
+      <ul class="ticks">
+        <li><b>Audio CDs with track names</b> (CD-Text), or MP3 CDs that hold hours of music.</li>
+        <li><b>Checks the disc for you.</b> It won't burn over a used disc or a DVD, and it warns you about CD-RWs, which many car stereos can't read.</li>
+        <li><b>Verifies after burning</b> and keeps the computer awake while it works.</li>
+        <li><b>No burner?</b> Export a burn-ready folder and burn it anywhere.</li>
+      </ul>
+    </div>
+    <figure class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>Burn</span></div>
+      <img src="/img/burn.webp" width="2000" height="943" loading="lazy"
+           alt="The Burn page for Late Night Drive, showing the drive with a blank CD-R (a simulated drive in this demo), speed set to 16x, and verify and eject switched on.">
+    </figure>
+  </article>
+
+  <article class="feature feature-wide wrap">
+    <div class="feature-copy">
+      <p class="kicker">The Shelf</p>
+      <h2>Every disc you've ever made.</h2>
+      <p>
+        Your discs line up on the Shelf with their covers and burn history. Burn another copy in a
+        click, start a new mix from an old one, or send someone a <code>.spindle</code> file with the
+        playlist and the artwork.
+      </p>
+    </div>
+    <figure class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>The Shelf</span></div>
+      <img src="/img/shelf.webp" width="2000" height="609" loading="lazy"
+           alt="The Shelf showing four discs with their covers: Sunday Morning, Summer '09, Road Trip Vol. 2 and Late Night Drive.">
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================ why local -->
+<section id="local" class="local">
+  <div class="wrap">
+    <p class="kicker center">Why it's an app and not a website</p>
+    <h2 class="center">Spindle runs on your computer.</h2>
+    <p class="center narrow">
+      Spindle opens in your web browser, but the browser is only the window. The app itself runs on
+      your computer, and that's on purpose.
+    </p>
+    <div class="cards3">
+      <div class="card">
+        <h3>It needs your burner</h3>
+        <p>Websites aren't allowed to use CD drives. An app on your computer can, so Spindle can burn the disc itself.</p>
+      </div>
+      <div class="card">
+        <h3>Your music stays put</h3>
+        <p>Spindle reads your files where they already are. Nothing is uploaded, there's no account, and nobody else can connect to it.</p>
+      </div>
+      <div class="card">
+        <h3>Works offline</h3>
+        <p>The fonts, templates and textures come with the app. Once Spindle is installed, you can make a whole disc without an internet connection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ download -->
+<section id="download" class="download">
+  <div class="wrap">
+    <p class="kicker center">Download</p>
+    <h2 class="center">Get Spindle</h2>
+    <p class="center narrow" id="release-detail">Free for Windows, macOS and Linux. Pick your system below.</p>
+
+    <div class="dl-grid">
+      <div class="dl-card" data-os="windows">
+        <span class="you">Your system</span>
+        <h3>Windows</h3>
+        <p class="dl-sub">Windows 10 or 11, 64-bit</p>
+        <a class="btn btn-wide" data-asset="Spindle-windows-x64.zip"
+           href="https://github.com/QuiteFrosty/Spindle/releases/latest/download/Spindle-windows-x64.zip">Download .zip</a>
+        <p class="dl-size" data-size-for="Spindle-windows-x64.zip"></p>
+        <ol>
+          <li>Right-click the zip and choose <b>Extract All</b>.</li>
+          <li>Open the <b>Spindle</b> folder and double-click <b>Spindle.exe</b>.</li>
+          <li>If Windows says it protected your PC, click <b>More info → Run anyway</b>.</li>
+        </ol>
+        <p class="dl-note">To burn, also install <a href="https://www.imgburn.com/" rel="noopener">ImgBurn</a> (free). FFmpeg is included.</p>
+      </div>
+
+      <div class="dl-card" data-os="mac">
+        <span class="you">Your system</span>
+        <h3>macOS</h3>
+        <p class="dl-sub">Apple silicon (M1 or newer)</p>
+        <a class="btn btn-wide" data-asset="Spindle-macos-arm64.tar.gz"
+           href="https://github.com/QuiteFrosty/Spindle/releases/latest/download/Spindle-macos-arm64.tar.gz">Download .tar.gz</a>
+        <p class="dl-size" data-size-for="Spindle-macos-arm64.tar.gz"></p>
+        <ol>
+          <li>Double-click the download to unpack it.</li>
+          <li>The app isn't signed by Apple yet, so the first time, open Terminal, type <code>cd</code> and a space, drag the <b>Spindle</b> folder onto the window, press Return, then run:
+            <span class="cmd"><code>xattr -dr com.apple.quarantine .</code><button type="button" class="copy" aria-label="Copy command">Copy</button></span></li>
+          <li>Double-click <b>Spindle</b>.</li>
+        </ol>
+        <p class="dl-note">Needs FFmpeg: <span class="cmd"><code>brew install ffmpeg</code><button type="button" class="copy" aria-label="Copy command">Copy</button></span> Burning works out of the box.</p>
+      </div>
+
+      <div class="dl-card" data-os="linux">
+        <span class="you">Your system</span>
+        <h3>Linux</h3>
+        <p class="dl-sub">64-bit (x86-64)</p>
+        <a class="btn btn-wide" data-asset="Spindle-linux-x64.tar.gz"
+           href="https://github.com/QuiteFrosty/Spindle/releases/latest/download/Spindle-linux-x64.tar.gz">Download .tar.gz</a>
+        <p class="dl-size" data-size-for="Spindle-linux-x64.tar.gz"></p>
+        <ol>
+          <li>Unpack it: <span class="cmd"><code>tar xf Spindle-linux-x64.tar.gz</code><button type="button" class="copy" aria-label="Copy command">Copy</button></span></li>
+          <li>Run <b>./Spindle/Spindle</b>.</li>
+        </ol>
+        <p class="dl-note">To burn: <span class="cmd"><code>sudo apt install cdrdao xorriso</code><button type="button" class="copy" aria-label="Copy command">Copy</button></span> FFmpeg is included.</p>
+      </div>
+    </div>
+
+    <p class="center after-dl">
+      A small window opens and Spindle appears in your browser. Keep that window open while you use it.
+      <br><a href="https://github.com/QuiteFrosty/Spindle/releases" id="all-releases">All releases</a> ·
+      <a href="https://github.com/QuiteFrosty/Spindle#quick-start">Run from source</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ faq -->
+<section id="faq" class="faq">
+  <div class="wrap narrow-wrap">
+    <h2>Questions</h2>
+
+    <details>
+      <summary>Is Spindle free?</summary>
+      <p>Yes. There's no account, no subscription and nothing to unlock.</p>
+    </details>
+    <details>
+      <summary>Do I need a CD burner?</summary>
+      <p>Only to burn. You can build playlists, design and print covers without one. A cheap USB burner works fine. Without one, Spindle can export a burn-ready folder (CD-quality WAVs plus a CUE sheet) to burn on another computer.</p>
+    </details>
+    <details>
+      <summary>Which blank discs should I buy?</summary>
+      <p>CD-R, 80 minutes / 700 MB. Avoid CD-RW for music, because many car stereos and older players can't read them. Burning at 16× or slower gives discs that play in more players.</p>
+    </details>
+    <details>
+      <summary>Audio CD or MP3 CD?</summary>
+      <p>An <b>Audio CD</b> plays in every CD player and holds up to 80 minutes. An <b>MP3 CD</b> holds many hours but only plays in players that say they support MP3. If you're not sure, choose Audio CD.</p>
+    </details>
+    <details>
+      <summary>My printed cover is the wrong size.</summary>
+      <p>Print at <b>100% / "Actual size"</b>, never "Fit to page". Print the test page first: its ruler should measure exactly 150 mm. Jewel cases differ slightly, so measure yours before printing a batch.</p>
+    </details>
+    <details>
+      <summary>Windows says "Windows protected your PC".</summary>
+      <p>That's Windows SmartScreen. It appears for apps that aren't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p>
+    </details>
+    <details>
+      <summary>My Mac says Spindle can't be opened or is damaged.</summary>
+      <p>macOS blocks apps that aren't notarized by Apple. In Terminal, inside the Spindle folder, run <code>xattr -dr com.apple.quarantine .</code> once, then double-click Spindle again. Intel Macs aren't packaged yet, but you can <a href="https://github.com/QuiteFrosty/Spindle#quick-start">run Spindle from source</a>.</p>
+    </details>
+    <details>
+      <summary>Where are my discs and covers saved?</summary>
+      <p>On your computer: <code>%APPDATA%\Spindle</code> on Windows, <code>~/Library/Application Support/Spindle</code> on macOS, and <code>~/.local/share/spindle</code> on Linux. Your music files stay where they are; Spindle only reads them.</p>
+    </details>
+    <details>
+      <summary>Does Spindle upload my music anywhere?</summary>
+      <p>No. Spindle runs entirely on your computer and only accepts connections from your own computer. It doesn't need the internet at all.</p>
+    </details>
+    <details>
+      <summary>Can I use it on a phone or tablet?</summary>
+      <p>No. Phones and tablets can't burn CDs, so Spindle is made for Windows, macOS and Linux computers.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>SPINDLE</span></a>
+      <p>Burn it. Design it. Shelve it.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/QuiteFrosty/Spindle">GitHub</a>
+      <a href="https://github.com/QuiteFrosty/Spindle/releases">Releases</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <p class="wrap foot-small">Fonts: Archivo Black, Inter, Space Mono and Caveat, under the <a href="/fonts/OFL.txt">SIL Open Font License</a>. Screenshots show demo music made by Spindle's demo generator.</p>
+</footer>
+</body>
+</html>
