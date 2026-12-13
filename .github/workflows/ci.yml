@@ -4,10 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  workflow_call: # the Release workflow runs these tests before publishing
 
 permissions:
   contents: read

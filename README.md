@@ -205,11 +205,19 @@ The bundled fonts are under the SIL Open Font License or the Apache 2.0 license.
 
 ## Making a release
 
-GitHub Actions builds the downloadable apps for you ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
+GitHub Actions builds the downloadable apps and publishes them for you
+([`.github/workflows/release.yml`](.github/workflows/release.yml)).
 
-**Start a release** in either of two ways:
+**Automatically:** every change to the app that lands on `main` (anything under `backend/`, `frontend/` or
+`packaging/`) runs the tests, builds Spindle for Windows, macOS and Linux, and publishes the next version as
+a GitHub Release. The version goes up by 0.0.1 each time (0.1.0, 0.1.1, 0.1.2 …). Changes to only the website,
+the docs or the tests don't make a release. To merge app changes without releasing, put `[no release]` in the
+commit message (or the pull request title, when you squash-merge).
 
-- Push a version tag:
+**By hand**, for example to jump to 0.2.0 or 1.0.0, do either of these:
+
+- Open **Actions → Release → Run workflow**. Leave the version empty for the next number, or type one, then run it.
+- Or push a tag:
 
   ```bash
   git tag v0.2.0
@@ -219,12 +227,12 @@ GitHub Actions builds the downloadable apps for you ([`.github/workflows/release
   git push origin v0.2.0
   ```
 
-- Or open **Actions → Release → Run workflow**, type the version (for example `0.2.0`) and run it.
+Later automatic releases count up from the newest version (0.2.0, then 0.2.1 …).
 
-The workflow builds Spindle on Windows, macOS and Linux. Each build is started and checked before it's packed:
-the server has to answer and serve the web app. Then it publishes a GitHub Release named `v0.2.0` with the three
-files and notes generated from the commits. A version with a hyphen (such as `0.3.0-beta.1`), or ticking
-*pre-release*, makes a pre-release, which doesn't replace "latest".
+Each build is started and checked before it's packed: the server has to answer and serve the web app. The
+release gets the three files and notes listing the changes since the last release. A version with a hyphen
+(such as `0.3.0-beta.1`), or ticking *pre-release*, makes a pre-release, which doesn't replace "latest".
+Releases run one at a time, so two quick merges can't claim the same number.
 
 Pull requests that change the packaging run the same builds without publishing. The zips are attached to the
 workflow run as artifacts, so you can try them first. A separate CI workflow
@@ -266,15 +274,10 @@ downloads and an FAQ. It has no build step: plain HTML, CSS and a small script.
 
 **Cloudflare Pages** has two kinds of project, and you can't change a project from one kind to the other:
 
-- **Connected to GitHub** (*Import an existing Git repository*): in the project's *Settings → Build*, set the
-  values below. Every push to `main` then redeploys the site by itself.
-
-  | Setting | Value |
-  |---|---|
-  | Production branch | `main` |
-  | Framework preset | None |
-  | Build command | *(leave empty)* |
-  | Build output directory | `site` |
+- **Connected to GitHub** (*Import an existing Git repository*), like the `spindle` project: nothing to set.
+  [`wrangler.toml`](wrangler.toml) tells Pages to serve the `site` folder, and every push to `main` redeploys
+  the site by itself. Pull requests get their own preview address. (Because that file is in charge, the
+  dashboard shows the output directory but won't let you edit it there.)
 
 - **Uploaded by hand** (*Direct Upload*, drag and drop): open the project, choose *Create deployment*, and drop
   the `site` folder (or a zip of it). Repeat that whenever the site changes. For automatic deploys, create a new
