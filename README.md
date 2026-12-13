@@ -209,10 +209,11 @@ GitHub Actions builds the downloadable apps and publishes them for you
 ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
 
 **Automatically:** every change to the app that lands on `main` (anything under `backend/`, `frontend/` or
-`packaging/`) runs the tests, builds Spindle for Windows, macOS and Linux, and publishes the next version as
-a GitHub Release. The version goes up by 0.0.1 each time (0.1.0, 0.1.1, 0.1.2 …). Changes to only the website,
-the docs or the tests don't make a release. To merge app changes without releasing, put `[no release]` in the
-commit message (or the pull request title, when you squash-merge).
+`packaging/`, or the release workflow itself) runs the tests, builds Spindle for Windows, macOS and Linux, and
+publishes the next version as a GitHub Release. The version goes up by 0.0.1 each time (0.1.0, 0.1.1, 0.1.2 …).
+Changes to only the website, the docs or the tests don't make a release. To merge app changes without
+releasing, put `[no release]` in the commit message or in the pull request's title (GitHub puts the title in
+the merge commit's message).
 
 **By hand**, for example to jump to 0.2.0 or 1.0.0, do either of these:
 

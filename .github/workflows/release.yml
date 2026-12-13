@@ -2,10 +2,10 @@ name: Release
 
 # Builds the ready-to-run app for Windows, macOS and Linux and publishes it as a GitHub Release.
 #
-#  - Automatic: every change to the app that lands on main (backend, frontend or packaging) runs the
-#    tests, builds the apps and publishes the next version (the newest release + 0.0.1, starting at
-#    0.1.0). Changes to the website, docs or tests alone don't make a release. To skip one, put
-#    "[no release]" in the commit message.
+#  - Automatic: every change to the app that lands on main (backend, frontend, packaging or this
+#    file) runs the tests, builds the apps and publishes the next version (the newest release + 0.0.1,
+#    starting at 0.1.0). Changes to the website, docs or tests alone don't make a release. To skip
+#    one, put "[no release]" in the commit message or the pull request's title.
 #  - By hand: Actions > Release > Run workflow. Leave the version empty for the next version, or type
 #    one (for example 0.2.0 or 1.0.0). Pushing a tag like v0.2.0 does the same.
 #  - Pull requests that change the packaging only build and smoke-test the apps.
@@ -19,6 +19,7 @@ on:
       - "backend/**"
       - "frontend/**"
       - "packaging/**"
+      - ".github/workflows/release.yml"
       - "!**/tests/**"
       - "!**/__tests__/**"
       - "!**/*.md"
