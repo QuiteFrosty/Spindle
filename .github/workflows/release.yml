@@ -1,18 +1,34 @@
 name: Release
 
-# Builds the ready-to-run app for Windows, macOS and Linux.
-#  - Push a tag like v0.2.0, or use "Run workflow" in the Actions tab and type a
-#    version: the builds are published as a GitHub Release.
-#  - Pull requests that change the packaging only build and smoke-test them.
+# Builds the ready-to-run app for Windows, macOS and Linux and publishes it as a GitHub Release.
+#
+#  - Automatic: every change to the app that lands on main (backend, frontend, packaging or this
+#    file) runs the tests, builds the apps and publishes the next version (the newest release + 0.0.1,
+#    starting at 0.1.0). Changes to the website, docs or tests alone don't make a release. To skip
+#    one, put "[no release]" in the commit message or the pull request's title.
+#  - By hand: Actions > Release > Run workflow. Leave the version empty for the next version, or type
+#    one (for example 0.2.0 or 1.0.0). Pushing a tag like v0.2.0 does the same.
+#  - Pull requests that change the packaging only build and smoke-test the apps.
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+    # Only for main: GitHub ignores path filters when a tag is pushed.
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "packaging/**"
+      - ".github/workflows/release.yml"
+      - "!**/tests/**"
+      - "!**/__tests__/**"
+      - "!**/*.md"
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release, e.g. 0.2.0"
-        required: true
+        description: "Version, e.g. 0.2.0 (leave empty for the next version)"
+        required: false
+        default: ""
       prerelease:
         description: "Mark as a pre-release"
         type: boolean
@@ -24,12 +40,92 @@ on:
       - "backend/spindle/cli.py"
       - "backend/spindle/config.py"
 
+# Releases run one at a time, so two quick merges can't both claim the same version number.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('release-pr-{0}', github.ref) || 'release-publish' }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
 jobs:
+  version:
+    name: Work out the version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      publish: ${{ steps.v.outputs.publish }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags, to find the newest release
+      - id: v
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          PR_NUMBER: ${{ github.event.number }}
+          VERSION_INPUT: ${{ inputs.version }}
+          PRERELEASE_INPUT: ${{ inputs.prerelease }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          next_version() {
+            local last
+            last=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)
+            if [ -z "$last" ]; then echo "0.1.0"; return; fi
+            IFS=. read -r major minor patch <<< "${last#v}"
+            echo "$major.$minor.$((patch + 1))"
+          }
+          publish=true
+          case "$EVENT" in
+            workflow_dispatch)
+              v="${VERSION_INPUT:-}"
+              [ -n "$v" ] || v=$(next_version)
+              ;;
+            push)
+              if [ "$REF_TYPE" = "tag" ]; then
+                v="$REF_NAME"
+              else
+                v=$(next_version)
+                if grep -qiF '[no release]' <<< "$COMMIT_MSG"; then
+                  echo "::notice::Commit says [no release]: building only."
+                  publish=false
+                fi
+              fi
+              ;;
+            *)
+              v="0.0.0-pr${PR_NUMBER}"
+              publish=false
+              ;;
+          esac
+          v="${v#v}"
+          if ! grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$' <<< "$v"; then
+            echo "::error::'$v' is not a version like 1.2.3"; exit 1
+          fi
+          tag="v$v"
+          if [ "$publish" = true ] && [ "$REF_TYPE" != "tag" ] && git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::Version $v is already released. Pick a higher version."; exit 1
+          fi
+          prerelease=false
+          if [ "${PRERELEASE_INPUT:-false}" = "true" ] || [[ "$v" == *-* ]]; then prerelease=true; fi
+          echo "Version $v (tag $tag), publish=$publish, prerelease=$prerelease"
+          {
+            echo "version=$v"; echo "tag=$tag"; echo "publish=$publish"; echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: Tests
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    uses: ./.github/workflows/ci.yml
+
   build:
     name: Build ${{ matrix.name }}
+    needs: version
     strategy:
       fail-fast: false
       matrix:
@@ -47,25 +143,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Work out the version
-        id: version
-        shell: bash
-        env:
-          VERSION_INPUT: ${{ inputs.version }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            v="$VERSION_INPUT"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            v="${GITHUB_REF_NAME}"
-          else
-            v="0.0.0-pr${{ github.event.number }}"
-          fi
-          v="${v#v}"
-          if ! echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
-            echo "::error::'$v' is not a version like 1.2.3"; exit 1
-          fi
-          echo "version=$v" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         with:
@@ -107,8 +184,10 @@ jobs:
 
       - name: Build and smoke-test the app
         shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
-          args=(--version "${{ steps.version.outputs.version }}" --smoke)
+          args=(--version "$VERSION" --smoke)
           if [ -n "${FFMPEG_DIR:-}" ]; then args+=(--ffmpeg "$FFMPEG_DIR"); fi
           python packaging/build.py "${args[@]}"
 
@@ -121,8 +200,8 @@ jobs:
 
   publish:
     name: Publish the release
-    needs: build
-    if: github.event_name != 'pull_request'
+    needs: [version, tests, build]
+    if: needs.version.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -135,17 +214,12 @@ jobs:
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION_INPUT: ${{ inputs.version }}
-          PRERELEASE_INPUT: ${{ inputs.prerelease }}
+          VERSION: ${{ needs.version.outputs.version }}
+          TAG: ${{ needs.version.outputs.tag }}
+          PRERELEASE: ${{ needs.version.outputs.prerelease }}
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            v="$VERSION_INPUT"; tag="v${v#v}"
-          else
-            tag="${GITHUB_REF_NAME}"
-          fi
-          v="${tag#v}"
           cat > notes.md <<NOTES
           ## Download
 
@@ -160,6 +234,7 @@ jobs:
           The app isn't code-signed yet, so Windows SmartScreen may ask you to confirm ("More info" → "Run anyway").
 
           NOTES
-          flags=(--title "Spindle $v" --notes-file notes.md --generate-notes)
-          if [ "${PRERELEASE_INPUT:-false}" = "true" ] || [[ "$v" == *-* ]]; then flags+=(--prerelease); fi
-          gh release create "$tag" assets/* --target "$GITHUB_SHA" "${flags[@]}"
+          flags=(--title "Spindle $VERSION" --notes-file notes.md --generate-notes)
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          # Creating the tag with the workflow's own token doesn't start this workflow again.
+          gh release create "$TAG" assets/* --target "$GITHUB_SHA" "${flags[@]}"

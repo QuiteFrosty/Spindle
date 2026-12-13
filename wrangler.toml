@@ -1,0 +1,6 @@
+# Cloudflare Pages settings for the Spindle website (the "spindle" Pages project).
+# Pages reads this file on every build, so the site is served from the site/ folder
+# without changing anything in the Cloudflare dashboard. There is no build step.
+name = "spindle"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-12-13"
