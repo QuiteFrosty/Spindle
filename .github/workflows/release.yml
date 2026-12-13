@@ -95,7 +95,7 @@ jobs:
             echo "::warning::No checksum file published for FFmpeg; skipping verification"
           fi
           case "${{ matrix.ffmpeg }}" in
-            *.zip) unzip -q "${{ matrix.ffmpeg }}" ;;
+            *.zip) python -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall()" "${{ matrix.ffmpeg }}" ;;  # Git Bash on Windows has no unzip
             *) tar xf "${{ matrix.ffmpeg }}" ;;
           esac
           dir=$(dirname "$(find . -path '*/bin/ffmpeg*' -type f | head -1)")
