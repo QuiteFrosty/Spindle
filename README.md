@@ -1,1 +1,180 @@
 # Spindle
+
+**Burn it. Design it. Shelve it.** A personal mix-CD studio that runs on your own computer.
+
+Build a playlist from your own audio files with an exact capacity meter, level the volume, and burn an
+Audio CD (with CD-Text) or an MP3 CD. Then design the case in the Art Studio: front cover, back tray card
+with spines, an optional booklet and the disc face. Check it in a 3D jewel case and print a PDF at exact
+size. Every disc you make goes on the Shelf, so you can burn another copy later.
+
+Spindle has two parts:
+
+- **backend/**: a local Python server (FastAPI) that handles the library, FFmpeg audio work, burning and storage.
+- **frontend/**: the web app (React + TypeScript + Vite) you use in your browser.
+
+Nothing leaves your machine. The server listens on `127.0.0.1` only.
+
+---
+
+## Quick start
+
+You need **Python 3.11+**, **Node 20+** and **FFmpeg** (on your `PATH`).
+
+```bash
+# 1. backend
+cd backend
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"        # Windows: .venv\Scripts\pip install -e ".[dev]"
+
+# 2. frontend (build once; the backend serves it)
+cd ../frontend
+npm install
+npm run build
+
+# 3. run
+cd ../backend
+.venv/bin/spindle                          # opens http://127.0.0.1:8000
+```
+
+`spindle --help` lists `--port`, `--host`, `--no-browser` and `--reload`.
+
+### No music handy? Make a demo library
+
+```bash
+cd backend
+.venv/bin/python -m spindle.demo ~/SpindleDemo --count 8 --seconds 30
+```
+
+This writes synthesized songs in mixed formats (FLAC 24/96 and 16/44.1, WAV, MP3 320/192, AAC) with tags and
+album art. Scan that folder from the Library page.
+
+### Try burning without a burner
+
+```bash
+SPINDLE_SIMULATE_BURNER=1 .venv/bin/spindle
+```
+
+A simulated drive runs the whole pipeline (conversion, progress, verify, history), but no disc is written.
+
+### Developing
+
+```bash
+cd backend && .venv/bin/spindle --reload --no-browser     # API on :8000
+cd frontend && npm run dev                                # UI on :5173, proxies /api to :8000
+```
+
+Tests:
+
+```bash
+cd backend && .venv/bin/python -m pytest -q      # library, audio pipeline, burn files, parsers, API
+cd frontend && npm test                          # capacity maths, PDF text outlines for every bundled font
+```
+
+---
+
+## Burners
+
+Spindle picks the burning tool for your system automatically. The current one is shown at the top right.
+
+| System  | Tool                          | Install                                         | CD-Text |
+|---------|-------------------------------|-------------------------------------------------|---------|
+| Linux   | `cdrdao` (+ `xorriso` for MP3 discs) | `sudo apt install cdrdao xorriso` (or your distro's packages) | yes |
+| Windows | ImgBurn (free)                | install from imgburn.com; found in its default folder | yes |
+| macOS   | `drutil` (built in)           | nothing to install; `brew install cdrdao` gives CD-Text | no with drutil |
+| any     | Export only                   | used automatically when no burner is found      | in the CUE |
+
+**Export burn-ready folder** works everywhere. It gives you a zip with sector-aligned 44.1 kHz/16-bit WAVs
+plus `disc.cue` (CD-Text in the CUE), `disc.toc` (cdrdao), a tracklist and `README-BURN.txt`. MP3 discs get
+numbered MP3s with ID3 tags and cover art, plus an `.m3u`.
+
+Environment variables:
+
+| Variable | Meaning |
+|---|---|
+| `SPINDLE_DATA` | where the database, uploads, caches and burn folders live (default `./data`) |
+| `SPINDLE_SIMULATE_BURNER=1` | use the simulated drive |
+| `SPINDLE_BURNER` | force `cdrdao`, `imgburn`, `drutil`, `export` or `simulated` |
+| `SPINDLE_FRONTEND` | folder of a built frontend to serve (default `frontend/dist`) |
+
+While burning, Spindle stops the computer from sleeping (`systemd-inhibit`, `caffeinate` or
+`SetThreadExecutionState`). It refuses non-blank discs and DVDs, and warns about CD-RWs, which many car stereos
+can't read.
+
+---
+
+## Using it
+
+1. **Library**: scan a folder, drop files or folders onto the window, or set a watch folder. Tags and embedded
+   album art are read (FLAC, MP3, AAC/ALAC, OGG/Opus, WAV, AIFF). Duplicates are flagged, and you can fix tags here.
+2. **Build**: add songs, drag to reorder, and watch the capacity meter (74 or 80 minutes; or MB for MP3 discs).
+   The first track always gets the 2-second pregap the CD standard requires; later gaps are 0–2 s, or turn on
+   *Continuous mix* for gapless discs. Each track has a waveform trim editor with fades. The ⇢ button previews a
+   transition (the last 10 s of one song into the first 10 s of the next). **Measure loudness** runs EBU R128
+   analysis; leveling is *per track* (every song equally loud) or *album* (keeps the songs' relative levels), at
+   −14 LUFS (streaming) or −11 LUFS (car). Leveling applies a single gain per track, plus a true-peak limiter
+   only when needed. There's no dynamic compression.
+3. **Design**: Spindle starts you from a template built from your playlist (title, track list, album art):
+   *Minimal, Collage, Handwritten, Retro Burn, Polaroid*. Edit layers: text with tokens (`{title}`, `{year}`,
+   `{tracks}`, `{duration}`…), images with film looks (sun-bleached, faded, B&W, duotone, halftone), the
+   automatic track list (auto-fit, columns, ruled lines), shapes (tape, sticker labels) and textures (grain,
+   paper, scratches, coffee ring, light leaks). Guides show the trim line, the 3 mm bleed, the safe margin and
+   the spine/booklet folds. The editor warns about low-resolution images, text too small to read, text near the
+   trim, and track lists that don't fit. **3D preview** shows the whole case and opens the lid.
+4. **Print**: the PDF is laid out on US Letter or A4 (or one piece per page for print shops), at exact size with
+   3 mm bleed and crop and fold marks. **Print at 100% / "Actual size"**, never "Fit to page". Print the test page
+   first: its ruler must measure 150 mm.
+5. **Burn**: choose the drive and speed (16× recommended), verify, eject. Or export the burn-ready folder.
+6. **Shelf**: all your discs with their covers and burn history. Open, *Burn another copy*, duplicate as a
+   starting point, or export/import `.spindle` files (the project and art, with or without the audio).
+
+### Print sizes
+
+| Piece | Trim size | Notes |
+|---|---|---|
+| Front insert | 120 × 120 mm | + 3 mm bleed |
+| Booklet | 240 × 120 mm, folded | outside = back page + front cover; inside = liner notes |
+| Back tray card | 151 × 118 mm | includes two 6.5 mm spines |
+| Disc face | Ø 118 mm, hub Ø 41 mm | for inkjet-printable discs or labels |
+
+Measure your own cases before printing a batch: cases differ slightly.
+
+---
+
+## How it fits together
+
+```
+frontend (React)                                  backend (FastAPI, 127.0.0.1)
+├─ Library / Build / Burn / Shelf pages   ──/api──▶ library: scan, tags, art, peaks, previews (SQLite)
+├─ Art engine (lib/art)                           audio: FFmpeg loudnorm analysis, gain + limiter,
+│   layers ──▶ DrawOps ──┬─▶ Canvas (editor, PNG, 3D)      soxr resampling + dither, sector alignment
+│                        └─▶ PDF (pdf-lib)        burn: TOC/CUE writers, cdrdao / ImgBurn / drutil
+└─ 3D case (three.js)                                    drivers, progress parsing, verify
+                                                  jobs: background tasks with live progress (SSE)
+```
+
+- **One renderer for screen and print.** Each layer is laid out once (all units in millimetres; text measured
+  with the same bundled fonts) into drawing operations. Those operations are drawn on the editor canvas and
+  into the PDF, so the print matches the editor. PDF text is drawn as vector outlines taken from the same TTF
+  files. That avoids font-embedding bugs, and outlined text prints identically on any printer.
+- **Everything is converted before the laser starts.** Prepared audio is cached by a signature of the
+  playlist and settings, so *Burn another copy* starts right away.
+- **Capacity maths** live in one formula, mirrored in the browser (`frontend/src/lib/capacity.ts`) and the
+  server (`backend/spindle/audio/capacity.py`); both are tested.
+
+API: all routes are under `/api` (for example `GET /api/discs`, `POST /api/discs/{id}/burn`,
+`GET /api/jobs/{id}/events`). Open `http://127.0.0.1:8000/docs` for the interactive reference.
+
+### Differences from the original spec
+
+- The print PDF is rendered **in the browser** (same engine as the editor) rather than by a
+  `/discs/{id}/art/pdf` server endpoint. This keeps the fonts, filters and textures pixel-identical.
+- **Verify** for Audio CDs reads the disc's table of contents back and compares every track's length; MP3
+  discs are verified with checksums (`xorriso -check_md5`). Spindle doesn't re-rip audio for a bit-exact comparison.
+- The **Tauri desktop wrapper** is not included yet; run the `spindle` command, which opens your browser.
+- Burning has been tested against the tools' documented output and with the simulated drive. Real-drive
+  quirks may still need tuning; the burner log is shown on the Burn page.
+
+### Fonts
+
+The bundled fonts are under the SIL Open Font License or the Apache 2.0 license. See
+`frontend/public/fonts/README.md`.
