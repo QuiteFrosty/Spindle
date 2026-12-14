@@ -7,6 +7,7 @@ import asyncio
 import contextlib
 import io
 import mimetypes
+import os
 import shutil
 import tempfile
 import zipfile
@@ -125,7 +126,8 @@ async def library_upload(files: list[UploadFile] = File(...), paths: list[str] =
         except Exception as exc:
             s.rollback()
             dest.unlink(missing_ok=True)
-            failed.append({"name": str(rel), "error": str(exc)})
+            reason = str(exc) if isinstance(exc, ValueError) else "Spindle couldn't read this file."
+            failed.append({"name": str(rel), "error": reason})
     return {"added": added, "failed": failed}
 
 
@@ -633,8 +635,10 @@ def create_app() -> FastAPI:
                 "or start the dev server (npm run dev) and open http://localhost:5173.</p>",
                 media_type="text/html",
             )
-        target = (dist / path).resolve()
-        if path and target.is_file() and dist.resolve() in target.parents:
+        root = os.path.realpath(dist)
+        target = os.path.realpath(os.path.join(root, path))
+        # only files inside the built frontend; everything else is a client-side route
+        if path and target.startswith(root + os.sep) and os.path.isfile(target):
             return FileResponse(target)
         return FileResponse(dist / "index.html")
 
