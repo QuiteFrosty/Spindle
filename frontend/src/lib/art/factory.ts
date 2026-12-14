@@ -1,6 +1,7 @@
 import { SPEC } from "./specs";
 import type {
-  CanvasDoc, FontRef, ImageLayer, Layer, LayerType, ShapeLayer, SpineLayer, SurfaceKind, TextLayer, TextureLayer, TracklistLayer,
+  ArtProject, CanvasDoc, FontRef, ImageLayer, Layer, LayerType, ShapeLayer, SpineLayer, SurfaceKind, TextLayer, TextureLayer,
+  TracklistLayer,
 } from "./types";
 import { NO_FILTERS } from "./types";
 
@@ -94,4 +95,51 @@ export function newLayer(type: LayerType, doc: CanvasDoc, palette: string[]): La
 
 export function cloneLayer<T extends Layer>(l: T): T {
   return { ...structuredClone(l), id: uid(), name: `${l.name} copy`, x: l.x + 3, y: l.y + 3 };
+}
+
+const LAYER_DEFAULTS: Record<LayerType, () => Layer> = {
+  text: () => textLayer(),
+  image: () => imageLayer(),
+  tracklist: () => tracklistLayer(),
+  shape: () => shapeLayer(),
+  texture: () => textureLayer(),
+  spine: () => spineLayer("left", { family: "Inter", weight: 700 }, "#111111"),
+};
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+function normalizeLayer(raw: unknown): Layer | null {
+  if (!isObject(raw) || typeof raw.type !== "string" || !(raw.type in LAYER_DEFAULTS)) return null;
+  const defaults = LAYER_DEFAULTS[raw.type as LayerType]();
+  const layer = { ...defaults, ...raw } as Layer & Record<string, unknown>;
+  if ("font" in defaults) layer.font = { ...defaults.font, ...(isObject(raw.font) ? raw.font : {}) } as FontRef;
+  if (layer.type === "image") layer.filters = { ...NO_FILTERS, ...(isObject(raw.filters) ? raw.filters : {}) };
+  if (typeof layer.id !== "string" || !layer.id) layer.id = uid();
+  return layer;
+}
+
+function normalizeDoc(raw: unknown, kind: SurfaceKind): CanvasDoc {
+  const doc: CanvasDoc = { ...emptyDoc(kind), ...(isObject(raw) ? raw : {}), kind };
+  const layers = isObject(raw) && Array.isArray(raw.layers) ? raw.layers : [];
+  doc.layers = layers.map(normalizeLayer).filter((l): l is Layer => l !== null);
+  return doc;
+}
+
+/**
+ * Make saved artwork safe to open: fills in anything missing (older versions, hand-edited
+ * or partial .spindle files) and drops layers of unknown types. Returns null when there is
+ * no usable artwork, so the studio starts a fresh design instead.
+ */
+export function normalizeArt(raw: unknown): ArtProject | null {
+  if (!isObject(raw)) return null;
+  const palette = Array.isArray(raw.palette) ? raw.palette.filter((c): c is string => typeof c === "string") : [];
+  return {
+    version: 1,
+    template: typeof raw.template === "string" ? (raw.template as ArtProject["template"]) : "custom",
+    front: normalizeDoc(raw.front, "front"),
+    back: normalizeDoc(raw.back, "back"),
+    disc: normalizeDoc(raw.disc, "disc"),
+    booklet: isObject(raw.booklet) ? normalizeDoc(raw.booklet, "booklet") : null,
+    palette: palette.length ? palette : ["#ffffff", "#111111"],
+  };
 }

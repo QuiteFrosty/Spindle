@@ -1,4 +1,4 @@
-"""Loudness measurement: FFmpeg loudnorm, first pass (spec 11.1)."""
+"""Loudness measurement: FFmpeg loudnorm, first pass."""
 
 from __future__ import annotations
 

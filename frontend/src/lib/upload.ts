@@ -1,4 +1,4 @@
-// Collect dropped files and folders (spec 5.1: "Drag and drop files or folders").
+// Collect dropped files and folders.
 const AUDIO = /\.(flac|mp3|m4a|mp4|aac|wav|wave|ogg|oga|opus|aif|aiff|aifc)$/i;
 
 export interface PickedFile {

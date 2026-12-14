@@ -1,4 +1,4 @@
-// 3D jewel case (spec 5.4): the front insert under the clear lid, the tray card
+// 3D jewel case: the front insert under the clear lid, the tray card
 // with both spines folded round the sides, and the printed disc in the tray.
 // All units are millimetres.
 import { OrbitControls } from "@react-three/drei";

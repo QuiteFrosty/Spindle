@@ -1,4 +1,4 @@
-// Print specifications (spec section 14). Measure your own cases before a batch.
+// Print specifications. Measure your own cases before a batch.
 
 export const MM_PER_PT = 25.4 / 72;
 export const PT_PER_MM = 72 / 25.4;

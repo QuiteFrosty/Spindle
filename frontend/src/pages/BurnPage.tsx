@@ -295,13 +295,18 @@ export default function BurnPage() {
             <div className="text-sm text-faint">Not burned yet.</div>
           ) : (
             <ul className="space-y-2">
-              {[...disc.burns].reverse().map((b) => (
+              {disc.burns.map((b) => (
                 <li key={b.id} className="flex items-start gap-2 text-sm">
                   <span className={b.result === "success" ? "text-good" : b.result === "cancelled" ? "text-warn" : "text-bad"}>{b.result === "success" ? "●" : "○"}</span>
                   <div className="min-w-0">
                     <div>{fmtDate(b.at)}</div>
                     <div className="truncate text-xs text-faint">
-                      {b.kind === "simulate" ? "Test burn" : b.kind === "mp3" ? "MP3 CD" : "Audio CD"} · {b.speed} · {b.result}{b.verified ? " · verified" : ""}
+                      {[
+                        ({ simulate: "Test burn", mp3: "MP3 CD", export: "Exported burn folder" } as Record<string, string>)[b.kind] ?? "Audio CD",
+                        b.speed,
+                        b.result,
+                        b.verified ? "verified" : "",
+                      ].filter(Boolean).join(" · ")}
                     </div>
                   </div>
                 </li>

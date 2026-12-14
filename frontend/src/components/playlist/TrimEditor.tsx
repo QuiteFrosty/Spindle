@@ -6,7 +6,7 @@ import { Button, Field } from "../ui";
 
 const H = 96;
 
-/** Waveform view for trimming and fades (spec 5.2 per-track controls). */
+/** Waveform view for trimming and fades. */
 export default function TrimEditor({
   track, source, onChange, isFirst, continuous,
 }: { track: DiscTrack; source: SourceFile; onChange: (p: Partial<DiscTrack>) => void; isFirst: boolean; continuous: boolean }) {

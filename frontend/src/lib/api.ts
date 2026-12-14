@@ -1,4 +1,4 @@
-// Backend client (spec section 10). The dev server proxies /api to :8000.
+// Backend client. The dev server proxies /api to :8000.
 import type { Disc, DrivesResponse, Health, Job, ShelfItem, SourceFile } from "./types";
 
 export class ApiError extends Error {

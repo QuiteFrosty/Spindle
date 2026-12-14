@@ -1,4 +1,4 @@
-"""`.spindle` project files: a zip of the disc settings and art, audio optional (spec 5.5)."""
+"""`.spindle` project files: a zip of the disc settings and art, audio optional."""
 
 from __future__ import annotations
 

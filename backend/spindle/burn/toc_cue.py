@@ -1,4 +1,4 @@
-"""TOC (cdrdao) and CUE (ImgBurn and most other burners) writers with CD-Text (spec 12)."""
+"""TOC (cdrdao) and CUE (ImgBurn and most other burners) writers with CD-Text."""
 
 from __future__ import annotations
 
@@ -8,6 +8,14 @@ from dataclasses import dataclass
 from ..audio.capacity import msf
 
 CDTEXT_MAX = 80
+
+# Letters that Unicode normalization doesn't break down into an ASCII letter plus accents.
+TRANSLITERATE = str.maketrans({
+    "ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ß": "ss", "đ": "d", "Đ": "D",
+    "ł": "l", "Ł": "L", "þ": "th", "Þ": "Th", "ð": "d", "Ð": "D", "ı": "i", "ħ": "h", "Ħ": "H",
+    "‘": "'", "’": "'", "‚": "'", "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
+    "–": "-", "—": "-", "…": "...", "×": "x",
+})
 
 
 def cdtext(s: str | None) -> str:
@@ -20,10 +28,11 @@ def cdtext(s: str | None) -> str:
             ch.encode("latin-1")
             out.append(ch)
         except UnicodeEncodeError:
-            folded = unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode()
+            folded = unicodedata.normalize("NFKD", ch.translate(TRANSLITERATE)).encode("ascii", "ignore").decode()
             out.append(folded or ("'" if ch in "‘’" else '"' if ch in "“”" else "-" if ch in "–—" else ""))
     s = "".join(out).replace('"', "'").replace("\\", "/")
     s = "".join(c for c in s if c.isprintable())
+    s = " ".join(s.split())  # characters that had no equivalent can leave double spaces
     return s[:CDTEXT_MAX] or " "
 
 

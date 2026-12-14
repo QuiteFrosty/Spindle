@@ -1,4 +1,4 @@
-"""ImgBurn burner for Windows (spec 12). Progress is read from ImgBurn's log file."""
+"""ImgBurn burner for Windows. Progress is read from ImgBurn's log file."""
 
 from __future__ import annotations
 

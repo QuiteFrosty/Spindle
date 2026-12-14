@@ -1,4 +1,4 @@
-"""Volume leveling (spec 5.2 / 11).
+"""Volume leveling.
 
 * off   - no change.
 * track - every song is moved to the target loudness (equally loud songs).

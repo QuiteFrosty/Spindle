@@ -1,4 +1,4 @@
-"""Build a burn-ready folder (spec 5.4 / 11 / 12).
+"""Build a burn-ready folder.
 
 Audio CD:  NN.wav (44.1 kHz / 16-bit / stereo, sector aligned) + disc.toc + disc.cue
 MP3 CD:    "NN - Artist - Title.mp3" files with ID3v2.3 + ID3v1 tags + playlist.m3u
@@ -24,7 +24,7 @@ from pathlib import Path
 from mutagen.id3 import APIC, ID3, TALB, TIT2, TPE1, TPE2, TRCK, TXXX, ID3NoHeaderError
 
 from .. import config
-from ..burn.toc_cue import TocTrack, write_cue, write_toc
+from ..burn.toc_cue import TRANSLITERATE, TocTrack, write_cue, write_toc
 from ..models import SourceFile
 from . import analyze, capacity, leveling, render
 
@@ -89,7 +89,9 @@ def track_artist(t: dict, s: SourceFile) -> str:
 
 
 def ascii_fold(s: str) -> str:
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    """Closest plain-ASCII spelling: "Björk Ø — Café" -> "Bjork O - Cafe"."""
+    s = unicodedata.normalize("NFKD", s.translate(TRANSLITERATE)).encode("ascii", "ignore").decode()
+    return re.sub(r"\s{2,}", " ", s).strip()
 
 
 def mp3_filename(n: int, artist: str, title: str) -> str:
