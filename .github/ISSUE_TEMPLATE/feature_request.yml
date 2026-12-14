@@ -1,0 +1,11 @@
+name: Idea or feature request
+description: Suggest something Spindle could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Spindle to do?
+      description: Describe the idea and the mix CD (or case) it would help you make.
+    validations:
+      required: true

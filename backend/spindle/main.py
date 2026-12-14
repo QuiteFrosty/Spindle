@@ -28,6 +28,7 @@ from .burn.select import get_burner
 from .library.scan import index_file, safe_relative, scan_folder, unique_upload_path
 from .library.tags import is_audio
 from .models import BurnRecord, Disc, Setting, SourceFile, new_id, now_iso
+from .security import LocalOnlyMiddleware
 from .serialize import DISC_FIELDS, burn_json, disc_json, normalize_tracks, source_json
 
 api = APIRouter(prefix="/api")
@@ -607,6 +608,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    # Added last so it runs first: refuse other websites before CORS or any route sees the request.
+    app.add_middleware(LocalOnlyMiddleware)
     app.include_router(api)
 
     @app.exception_handler(PrepareError)

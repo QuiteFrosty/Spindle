@@ -24,7 +24,8 @@ def client(tmp_path, monkeypatch):
     from spindle.main import create_app
 
     db.reset_engine()
-    with TestClient(create_app()) as c:
+    # The server only answers requests addressed to this computer (spindle.security).
+    with TestClient(create_app(), base_url="http://127.0.0.1:8000") as c:
         yield c
     db.reset_engine()
     os.environ.pop("SPINDLE_DATA", None)

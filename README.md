@@ -1,6 +1,14 @@
 # Spindle
 
-**Burn it. Design it. Shelve it.** A personal mix-CD studio that runs on your own computer.
+[![Latest release](https://img.shields.io/github/v/release/QuiteFrosty/Spindle?label=download)](https://github.com/QuiteFrosty/Spindle/releases/latest)
+[![CI](https://github.com/QuiteFrosty/Spindle/actions/workflows/ci.yml/badge.svg)](https://github.com/QuiteFrosty/Spindle/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Windows | macOS | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+**Burn it. Design it. Shelve it.** A free, open-source mix-CD studio that runs on your own computer.
+Website: **[spindle-dk8.pages.dev](https://spindle-dk8.pages.dev/)**
+
+![Spindle's playlist builder with the capacity meter](site/img/build.webp)
 
 Build a playlist from your own audio files with an exact capacity meter, level the volume, and burn an
 Audio CD (with CD-Text) or an MP3 CD. Then design the case in the Art Studio: front cover, back tray card
@@ -116,6 +124,8 @@ Environment variables:
 | `SPINDLE_SIMULATE_BURNER=1` | use the simulated drive |
 | `SPINDLE_BURNER` | force `cdrdao`, `imgburn`, `drutil`, `export` or `simulated` |
 | `SPINDLE_FRONTEND` | folder of a built frontend to serve (default `frontend/dist`) |
+| `SPINDLE_ALLOWED_HOSTS` | extra host names the server answers to, comma-separated, or `*` for any (set for you when `--host` is a network address) |
+| `SPINDLE_ALLOWED_ORIGINS` | extra web origins allowed to call the API, comma-separated (the Vite dev server is always allowed) |
 
 While burning, Spindle stops the computer from sleeping (`systemd-inhibit`, `caffeinate` or
 `SetThreadExecutionState`). It refuses non-blank discs and DVDs, and warns about CD-RWs, which many car stereos
@@ -291,3 +301,19 @@ release without editing the site. The page also asks GitHub's API for the latest
 if that fails (for example while the repository is private), the buttons still work for anyone who can see the
 releases. The repository name appears in `site/index.html` and `site/main.js` (`REPO`); change both if it moves.
 The screenshots in `site/img/` were taken from the real app with demo music.
+
+---
+
+## Security
+
+The server only answers on this computer and refuses requests from other websites. See
+[SECURITY.md](SECURITY.md) for details and for how to report a problem privately.
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Spindle is open source under the [MIT License](LICENSE). The downloadable builds also include Mutagen and
+FFmpeg, which are under the GPL; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

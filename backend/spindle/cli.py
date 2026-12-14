@@ -53,6 +53,9 @@ def main() -> None:
     ap.add_argument("--reload", action="store_true", help="auto-reload on code changes (development)")
     ap.add_argument("--version", action="version", version=f"Spindle {__version__}")
     args = ap.parse_args()
+    from .security import note_bind_host
+
+    note_bind_host(args.host)  # before the app is created, so a LAN address is accepted
 
     port, running = _choose_port(args.host, args.port or 8000, strict=args.port is not None)
     url = f"http://{args.host}:{port}/"

@@ -3,6 +3,9 @@ name = "spindle"
 version = "0.1.0"
 description = "Spindle local backend: library, audio pipeline, burn engine"
 requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "QuiteFrosty" }]
+keywords = ["mix-cd", "cd-burning", "audio-cd", "cd-text", "jewel-case", "playlist", "loudness", "ffmpeg"]
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
@@ -11,6 +14,11 @@ dependencies = [
   "python-multipart>=0.0.9",
   "pillow>=10.0",
 ]
+
+[project.urls]
+Homepage = "https://spindle-dk8.pages.dev/"
+Source = "https://github.com/QuiteFrosty/Spindle"
+Issues = "https://github.com/QuiteFrosty/Spindle/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx>=0.27"]

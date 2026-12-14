@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions used by CI and releases up to date, once a month in one pull request.
+# Vulnerable Python and npm packages get their own pull requests from Dependabot security updates
+# (turned on in the repository's settings), so routine version bumps don't create a release each time.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

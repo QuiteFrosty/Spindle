@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Spindle doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Spindle version
+      placeholder: e.g. 0.1.3 (shown at the top of the app)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: burner
+    attributes:
+      label: Burner and drive (if it's about burning)
+      placeholder: e.g. ImgBurn with an ASUS DRW-24D5MT
+  - type: textarea
+    id: log
+    attributes:
+      label: Burner log or error message
+      description: Paste the log from the Burn page, or the text in the console window.
+      render: text
