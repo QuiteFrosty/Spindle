@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Burn an Audio CD on a Mac in 2026 · Spindle</title>
+  <meta name="description" content="Burn a music CD on a Mac with the Music app or a free mix-CD app: what drive you need, why some songs can&#x27;t be burned, and how to get CD-Text and a printed cover.">
+  <meta name="theme-color" content="#121110">
+  <link rel="canonical" href="https://spindle-dk8.pages.dev/guides/burn-cd-mac/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spindle">
+  <meta property="og:title" content="How to Burn an Audio CD on a Mac in 2026 · Spindle">
+  <meta property="og:description" content="Burn a music CD on a Mac with the Music app or a free mix-CD app: what drive you need, why some songs can&#x27;t be burned, and how to get CD-Text and a printed cover.">
+  <meta property="og:url" content="https://spindle-dk8.pages.dev/guides/burn-cd-mac/">
+  <meta property="og:image" content="https://spindle-dk8.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/ArchivoBlack_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to burn an audio CD on a Mac", "description": "Burn a music CD on a Mac with the Music app or a free mix-CD app: what drive you need, why some songs can't be burned, and how to get CD-Text and a printed cover.", "dateModified": "2026-12-14", "url": "https://spindle-dk8.pages.dev/guides/burn-cd-mac/", "image": "https://spindle-dk8.pages.dev/og.png", "publisher": {"@type": "Organization", "name": "Spindle", "url": "https://spindle-dk8.pages.dev/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Spindle home">
+      <img src="/favicon.svg" alt="" width="30" height="30">
+      <span>SPINDLE</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn btn-small" href="/#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="guide">
+<div class="wrap guide-wrap">
+<p class="crumbs"><a href="/">Spindle</a> / <a href="/guides/">Guides</a></p>
+<h1>How to burn an audio CD on a Mac</h1>
+<p class="guide-lede">Macs haven't had a disc drive for years, but burning a music CD still works fine with an external drive. Here's how to do it with the built-in Music app, and with a free app that also designs the cover.</p>
+<p class="guide-meta">Updated December 2026</p>
+
+<h2>What you need</h2>
+<ul>
+  <li><b>An external CD/DVD writer.</b> Apple's USB SuperDrive works, and so do many other USB drives.</li>
+  <li><b>Blank CD-R discs.</b> Skip CD-RW if the disc is for a car or an older player.</li>
+  <li><b>Music you own as files.</b> Songs downloaded from an Apple Music subscription can't be burned;
+  songs you bought or ripped can.</li>
+</ul>
+
+<h2>Option 1: the Music app</h2>
+<ol>
+  <li>In Music, make a new playlist and drag in the songs, in the order you want them.</li>
+  <li>Select the playlist and choose <b>File → Burn Playlist to Disc</b>.</li>
+  <li>Choose <b>Audio CD</b>, set the gap between songs, then click <b>Burn</b>.</li>
+</ol>
+<p>If <b>Burn Playlist to Disc</b> is greyed out or missing, the playlist contains songs that can't be burned,
+usually Apple Music downloads. Remove them and try again.</p>
+
+<h2>Option 2: Spindle (free, open source)</h2>
+<p>Spindle builds the playlist, evens out the volume, designs the jewel case and burns the disc.</p>
+<ol>
+  <li>Install FFmpeg with Homebrew: <code>brew install ffmpeg</code>.</li>
+  <li><a href="/#download">Download Spindle for Mac</a> (Apple silicon) and unpack it.</li>
+  <li>The app isn't notarized yet, so macOS blocks the first launch. In Terminal, inside the Spindle folder,
+  run <code>xattr -dr com.apple.quarantine .</code> once, then open Spindle.</li>
+  <li>Scan your music folder on the <b>Library</b> page, click <b>New Disc</b> and add songs.</li>
+  <li>On the <b>Burn</b> page, pick your drive and click <b>Burn disc</b>.</li>
+</ol>
+<p>Spindle burns with macOS's built-in <code>drutil</code>, so there's nothing else to install. To also write
+CD-Text (track names on players with a display), install cdrdao with <code>brew install cdrdao</code>.</p>
+
+<h2>Make it look like a real album</h2>
+<p>A burned CD in a plain case gets lost. Spindle's Design page builds a front cover, back tray card with spines
+and a disc label from your playlist and album art, and prints them at exact size.
+See <a href="/guides/cd-jewel-case-insert-size/">CD jewel case insert sizes</a>.</p>
+<aside class="guide-cta">
+  <div>
+    <h3>Spindle does all of this in one app</h3>
+    <p>Free and open source for Windows, macOS and Linux: an exact capacity meter, volume leveling,
+    CD-Text track names, a jewel-case designer that prints to the millimetre, and burning.</p>
+  </div>
+  <a class="btn" href="/#download">Download Spindle</a>
+</aside>
+<nav class="guide-more" aria-label="More guides"><h2>More guides</h2><ul>
+  <li><a href="/guides/burn-music-cd-windows-11/">How to burn a music CD on Windows 11</a></li>
+  <li><a href="/guides/make-a-mix-cd/">How to make a mix CD that plays everywhere</a></li>
+  <li><a href="/guides/cd-jewel-case-insert-size/">CD jewel case insert sizes, and how to print them</a></li>
+</ul></nav>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>SPINDLE</span></a>
+      <p>Burn it. Design it. Shelve it.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/QuiteFrosty/Spindle">GitHub</a>
+      <a href="https://github.com/QuiteFrosty/Spindle/releases">Releases</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#download">Download</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
