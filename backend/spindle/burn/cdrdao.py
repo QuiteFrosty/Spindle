@@ -1,4 +1,4 @@
-"""cdrdao burner for macOS and Linux: Disc-At-Once with CD-Text (spec 12).
+"""cdrdao burner for macOS and Linux: Disc-At-Once with CD-Text.
 
 Data (MP3) discs are written with xorriso when it is installed."""
 

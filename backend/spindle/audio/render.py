@@ -1,4 +1,4 @@
-"""Turn a source file into CD audio (spec 11.2) or an MP3 for a data disc."""
+"""Turn a source file into CD audio or an MP3 for a data disc."""
 
 from __future__ import annotations
 

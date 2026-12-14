@@ -205,6 +205,8 @@ def read(path: Path) -> AudioInfo:
             info.title = info.title or t.get("title", "")
             info.artist = info.artist or t.get("artist", "")
             info.album = info.album or t.get("album")
+    if info.duration_ms <= 0:
+        raise ValueError("No playable audio found. The file may be damaged or incomplete.")
     if info.lossless and fmt in {"flac", "wav", "aiff"} and info.bit_depth is None:
         info.bit_depth = 16
     if not info.title or not info.artist:

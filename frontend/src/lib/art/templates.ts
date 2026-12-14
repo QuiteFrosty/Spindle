@@ -1,4 +1,4 @@
-// Templates (spec 5.3): each builds a full set of surfaces from the disc's data
+// Templates: each builds a full set of surfaces from the disc's data
 // (title, tracks, album art) and a palette.
 import { isDark, mix, readableOn } from "./color";
 import { emptyDoc, imageLayer, shapeLayer, spineLayer, textLayer, textureLayer, tracklistLayer, uid } from "./factory";

@@ -1,4 +1,4 @@
-"""Pick a burner type for this computer (spec 12): cdrdao on macOS/Linux, ImgBurn on
+"""Pick a burner type for this computer: cdrdao on macOS/Linux, ImgBurn on
 Windows, drutil as the macOS no-install fallback, export-only when nothing is found."""
 
 from __future__ import annotations

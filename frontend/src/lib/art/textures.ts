@@ -1,4 +1,4 @@
-// Procedural overlays (spec 13): paper grain, scratches, coffee ring, halftone,
+// Procedural overlays: paper grain, scratches, coffee ring, halftone,
 // light leaks. Seeded, so the same texture prints the same every time.
 import { hexToRgb } from "./color";
 import { newCanvas } from "./filters";

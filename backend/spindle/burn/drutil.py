@@ -1,4 +1,4 @@
-"""drutil burner: built into macOS, no install needed, but no CD-Text (spec 12)."""
+"""drutil burner: built into macOS, no install needed, but no CD-Text."""
 
 from __future__ import annotations
 

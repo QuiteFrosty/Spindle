@@ -1,4 +1,4 @@
-"""Spindle local backend (spec section 10). All routes live under /api; the built
+"""Spindle local backend. All routes live under /api; the built
 frontend is served from / when it exists, so one process runs the whole app."""
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Body, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, Body, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from PIL import Image
@@ -340,8 +340,13 @@ def disc_export_zip(disc_id: str, mode: str | None = None, s: Session = SessionD
 
 
 def _safe_name(title: str) -> str:
+    """A file and folder name that works on every system: "AC/DC: Björk?" -> "ACDC Bjork"."""
     import re
-    return re.sub(r"[^A-Za-z0-9 _.-]+", "", title).strip() or "Spindle Disc"
+
+    from .audio.prepare import ascii_fold
+
+    name = re.sub(r"[^A-Za-z0-9 _.,'()&!+-]+", "", ascii_fold(title))
+    return re.sub(r"\s{2,}", " ", name).strip(" .")[:100] or "Spindle Disc"
 
 
 @api.get("/discs/{disc_id}/prepared")
@@ -575,7 +580,7 @@ def shelf(s: Session = SessionDep):
 # ---------------------------------------------------------------- app
 
 async def _watch_loop():
-    """Rescan the watched folder now and then (spec 5.1)."""
+    """Rescan the watched folder now and then."""
     while True:
         await asyncio.sleep(20)
         try:

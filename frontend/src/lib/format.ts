@@ -23,7 +23,7 @@ export function fmtBytes(b: number): string {
   return `${b} B`;
 }
 
-/** "FLAC 24/96", "FLAC 16/44.1", "MP3 320", "AAC 256" (spec 5.1) */
+/** "FLAC 24/96", "FLAC 16/44.1", "MP3 320", "AAC 256" */
 export function qualityBadge(s: SourceFile): string {
   const fmt = s.format === "m4a" ? (s.lossless ? "ALAC" : "AAC") : s.format === "ogg" ? (s.codec?.includes("opus") ? "OPUS" : "OGG") : s.format.toUpperCase();
   if (s.lossless) {

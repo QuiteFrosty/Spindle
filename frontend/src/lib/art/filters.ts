@@ -1,4 +1,4 @@
-// Photo filters (spec 5.3): grain, duotone, halftone, fade, "sun-bleached", plus
+// Photo filters: grain, duotone, halftone, fade, "sun-bleached", plus
 // basic colour controls. Grain and halftone are sized in millimetres so the
 // preview and the 300 DPI print look alike.
 import { hexToRgb, mix } from "./color";

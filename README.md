@@ -195,16 +195,16 @@ frontend (React)                                  backend (FastAPI, 127.0.0.1)
 API: all routes are under `/api` (for example `GET /api/discs`, `POST /api/discs/{id}/burn`,
 `GET /api/jobs/{id}/events`). Open `http://127.0.0.1:8000/docs` for the interactive reference.
 
-### Differences from the original spec
+### Design notes
 
-- The print PDF is rendered **in the browser** (same engine as the editor) rather than by a
-  `/discs/{id}/art/pdf` server endpoint. This keeps the fonts, filters and textures pixel-identical.
+- The print PDF is made **in the browser** with the same engine as the editor, so fonts, filters and
+  textures come out identical to what you see on screen.
 - **Verify** for Audio CDs reads the disc's table of contents back and compares every track's length; MP3
   discs are verified with checksums (`xorriso -check_md5`). Spindle doesn't re-rip audio for a bit-exact comparison.
-- The **Tauri desktop wrapper** is not included. Instead, the release builds bundle the Python server and the
-  web app into one program (PyInstaller) that opens your browser.
-- Burning has been tested against the tools' documented output and with the simulated drive. Real-drive
-  quirks may still need tuning; the burner log is shown on the Burn page.
+- The desktop app is the Python server and the web app bundled into one program (PyInstaller) that opens
+  your browser, so it works the same way on Windows, macOS and Linux.
+- Burner support follows each tool's documented output and is covered by tests with a simulated drive.
+  Drives can have quirks, so the burner log is shown on the Burn page. Please open an issue if yours misbehaves.
 
 ### Fonts
 

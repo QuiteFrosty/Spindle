@@ -3,7 +3,7 @@ import { fmtBytes, fmtMs } from "../../lib/format";
 
 const SHADES = ["#ff7a45", "#e86a3a", "#ff9b6b", "#d9602f"];
 
-/** Real-time disc usage (spec 5.2): time out of 80:00 (or 74:00) / size out of ~700 MB. */
+/** Real-time disc usage: time out of 80:00 (or 74:00) / size out of ~700 MB. */
 export default function CapacityMeter({ cap }: { cap: CapacityResult }) {
   const audio = cap.mode === "audio";
   const limit = audio ? cap.limitMs : cap.limitBytes;

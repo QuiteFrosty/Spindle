@@ -1,5 +1,5 @@
 // Pull 5-6 colours from an image (small k-means) and suggest readable text and
-// spine colours (spec 5.3 / 13 "Color suggestions").
+// spine colours.
 import { contrast, rgbToHex, type RGB } from "./color";
 import { mulberry32 } from "./paths";
 

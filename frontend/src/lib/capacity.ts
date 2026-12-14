@@ -1,5 +1,5 @@
 // Same rules as backend/spindle/audio/capacity.py, run in the browser so the
-// meter moves the instant you drag a track (spec 11, "Checking whether it fits").
+// meter moves the instant you drag a track.
 import type { Disc, DiscTrack, SourceFile } from "./types";
 
 export const FIRST_PREGAP_MS = 2000;

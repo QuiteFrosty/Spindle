@@ -1,4 +1,4 @@
-// The cover artwork model (spec section 9 / 13). Every length is in millimetres;
+// The cover artwork model. Every length is in millimetres;
 // font sizes are in points. Coordinates are measured from the TRIM corner, so
 // bleed extends into negative x/y and past width/height.
 

@@ -154,3 +154,26 @@ def test_imgburn_and_drutil_parsers():
                       "    Writability: appendable, blank, overwritable\n"
                       "     Space Free:   79:59:72         blocks:   359847 /  702.83MB /  737.0MB\n")
     assert st.kind == "CD-R" and st.blank and st.capacity_frames == (79 * 60 + 59) * 75 + 72
+
+
+def test_damaged_audio_file_is_refused(tmp_path):
+    import pytest
+
+    from spindle.library import tags
+
+    bad = tmp_path / "broken.mp3"
+    bad.write_bytes(bytes(range(256)) * 200)
+    with pytest.raises(ValueError, match="No playable audio"):
+        tags.read(bad)
+
+
+def test_names_keep_letters_from_other_alphabets():
+    from spindle.audio.prepare import ascii_fold, mp3_filename
+    from spindle.burn.toc_cue import cdtext
+    from spindle.main import _safe_name
+
+    assert ascii_fold("Bjørk — Ærø Straße Łódź") == "Bjork - AEro Strasse Lodz"
+    assert mp3_filename(1, "Sigur Rós", "Svefn-g-englar") == "01 - Sigur Ros - Svefn-g-englar.mp3"
+    assert _safe_name("AC/DC: Best?* <Mix> Ünïcødé") == "ACDC Best Mix Unicode"
+    assert _safe_name("日本語") == "Spindle Disc"
+    assert cdtext("Café 日本語 «hi» Łódź") == "Café «hi» Lódz"

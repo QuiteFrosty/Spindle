@@ -200,7 +200,7 @@ def test_track_leveling_hits_target(client, demo_dir):
     client.patch(f"/api/discs/{d['id']}", json={"tracks": [{"sourceId": s["id"]} for s in lib]})
     job = wait_job(client, client.post(f"/api/discs/{d['id']}/prepare").json())
     assert job["status"] == "success", job
-    for w, s in zip(sorted(Path(job["result"]["dir"]).glob("*.wav")), lib, strict=True):
+    for w, _src in zip(sorted(Path(job["result"]["dir"]).glob("*.wav")), lib, strict=True):
         m = asyncio.run(measure(str(w), 0, 0, 6000))
         assert abs(m["input_i"] - (-11)) < 1.2, (w.name, m)
         assert m["input_tp"] < 0.0

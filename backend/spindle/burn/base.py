@@ -1,4 +1,4 @@
-"""The Burner protocol (spec 12, "Burn engine design") and shared helpers."""
+"""The Burner protocol and shared helpers."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ class Burner(Protocol):
 
 
 def keep_awake(argv: Sequence[str]) -> list[str]:
-    """Stop the computer sleeping while the burner runs (spec 12, safety checks)."""
+    """Stop the computer sleeping while the burner runs."""
     if sys.platform.startswith("linux") and shutil.which("systemd-inhibit"):
         return ["systemd-inhibit", "--what=sleep:idle", "--who=Spindle", "--why=Burning a CD", *argv]
     if sys.platform == "darwin" and shutil.which("caffeinate"):

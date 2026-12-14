@@ -1,4 +1,4 @@
-// Print-ready PDF export (spec 14): exact trim size + 3 mm bleed, trim marks,
+// Print-ready PDF export: exact trim size + 3 mm bleed, trim marks,
 // vector text (outlined from the bundled fonts), images at 300 DPI, and a "fit on Letter/A4"
 // layout for home printing.
 import {
@@ -356,7 +356,7 @@ export async function exportPdf(art: ArtProject, ctx: ArtContext, opts: PdfOptio
   return pdf.save();
 }
 
-/** A page with a ruler and squares to check the printer isn't scaling (spec 19). */
+/** A page with a ruler and squares to check the printer isn't scaling. */
 async function testPage(pdf: PDFDocument, fonts: Fonts, sheetId: SheetId) {
   const sheet = SHEETS[sheetId];
   const page = pdf.addPage([sheet.widthMm * PT_PER_MM, sheet.heightMm * PT_PER_MM]);

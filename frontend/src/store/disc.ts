@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { api } from "../lib/api";
+import { normalizeArt } from "../lib/art/factory";
 import type { ArtContext, ArtProject, CanvasDoc, Layer, SurfaceKind } from "../lib/art/types";
 import { effectiveMs } from "../lib/capacity";
 import { trackArtist, trackTitle } from "../lib/format";
@@ -96,7 +97,7 @@ export const useDisc = create<DiscState>((set, get) => {
       try {
         await get().flush();
         const disc = await api.disc(id);
-        set({ disc, loading: false });
+        set({ disc: { ...disc, art: normalizeArt(disc.art) }, loading: false });
       } catch (e) {
         set({ error: e instanceof Error ? e.message : String(e), loading: false });
       }

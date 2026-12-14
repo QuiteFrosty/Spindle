@@ -113,7 +113,7 @@ def smoke(app: Path) -> None:
                 break
             except Exception:
                 if proc.poll() is not None:
-                    raise SystemExit(f"smoke test: app exited with {proc.returncode}")
+                    raise SystemExit(f"smoke test: app exited with {proc.returncode}") from None
         if not health or not health.get("ok"):
             raise SystemExit("smoke test: /api/health did not answer")
         log(f"health: version {health['version']}, ffmpeg {health['tools'].get('ffmpeg')}, "

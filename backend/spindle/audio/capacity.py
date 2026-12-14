@@ -1,4 +1,4 @@
-"""How much of the disc a playlist uses (spec section 11, "Checking whether it fits")."""
+"""How much of the disc a playlist uses."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-// Print checks (spec 13 "Smart features"): low-resolution images, text too small
+// Print checks: low-resolution images, text too small
 // to read, text close to the trim, a track list that doesn't fit.
 import { getImage } from "./images";
 import { layoutLayer } from "./layout";

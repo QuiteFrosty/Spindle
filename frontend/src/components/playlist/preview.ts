@@ -1,4 +1,4 @@
-// Transition preview (spec 5.2): the last 10 s of one track into the first 10 s of
+// Transition preview: the last 10 s of one track into the first 10 s of
 // the next, with trims, fades, the gap and leveling gain applied.
 export interface Segment {
   url: string;
