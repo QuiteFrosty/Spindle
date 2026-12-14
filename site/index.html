@@ -6,6 +6,7 @@
   <title>Spindle · Burn it. Design it. Shelve it.</title>
   <meta name="description" content="Spindle is a free mix-CD studio for your computer. Build a playlist from your own music, even out the volume, design a jewel case that prints to the millimetre, and burn a disc that plays in any car.">
   <meta name="theme-color" content="#121110">
+  <link rel="canonical" href="https://spindle-dk8.pages.dev/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Spindle · Burn it. Design it. Shelve it.">
@@ -13,6 +14,26 @@
   <meta property="og:url" content="https://spindle-dk8.pages.dev/">
   <meta property="og:image" content="https://spindle-dk8.pages.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Spindle">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Spindle",
+    "description": "A free, open-source mix-CD studio for your computer. Build a playlist from your own music, level the volume, burn an Audio CD with CD-Text or an MP3 CD, and design a print-ready jewel case.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS (Apple silicon), Linux",
+    "url": "https://spindle-dk8.pages.dev/",
+    "downloadUrl": "https://github.com/QuiteFrosty/Spindle/releases/latest",
+    "image": "https://spindle-dk8.pages.dev/og.png",
+    "screenshot": "https://spindle-dk8.pages.dev/img/build.webp",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "QuiteFrosty", "url": "https://github.com/QuiteFrosty" },
+    "sameAs": ["https://github.com/QuiteFrosty/Spindle"]
+  }
+  </script>
   <link rel="preload" href="/fonts/ArchivoBlack_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -319,7 +340,7 @@
     <p class="center after-dl">
       A small window opens and Spindle appears in your browser. Keep that window open while you use it.
       <br><a href="https://github.com/QuiteFrosty/Spindle/releases" id="all-releases">All releases</a> ·
-      <a href="https://github.com/QuiteFrosty/Spindle#quick-start">Run from source</a>
+      <a href="https://github.com/QuiteFrosty/Spindle#quick-start-from-source">Run from source</a>
     </p>
   </div>
 </section>
@@ -355,7 +376,7 @@
     </details>
     <details>
       <summary>My Mac says Spindle can't be opened or is damaged.</summary>
-      <p>macOS blocks apps that aren't notarized by Apple. In Terminal, inside the Spindle folder, run <code>xattr -dr com.apple.quarantine .</code> once, then double-click Spindle again. Intel Macs aren't packaged yet, but you can <a href="https://github.com/QuiteFrosty/Spindle#quick-start">run Spindle from source</a>.</p>
+      <p>macOS blocks apps that aren't notarized by Apple. In Terminal, inside the Spindle folder, run <code>xattr -dr com.apple.quarantine .</code> once, then double-click Spindle again. Intel Macs aren't packaged yet, but you can <a href="https://github.com/QuiteFrosty/Spindle#quick-start-from-source">run Spindle from source</a>.</p>
     </details>
     <details>
       <summary>Where are my discs and covers saved?</summary>

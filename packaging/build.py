@@ -137,6 +137,8 @@ def package(app: Path, version: str, has_ffmpeg: bool) -> Path:
             "Windows `winget install ffmpeg`.")
     readme = (PKG / "README-FIRST.txt").read_text(encoding="utf-8").format(version=version, ffmpeg_note=note)
     (app / "README-FIRST.txt").write_text(readme, encoding="utf-8", newline="\r\n" if sys.platform == "win32" else "\n")
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):  # the licenses travel with every download
+        shutil.copyfile(ROOT / name, app / (name if name.endswith(".md") else f"{name}.txt"))
     DIST.mkdir(parents=True, exist_ok=True)
     name = f"Spindle-{platform_tag()}"
     if sys.platform == "win32":
