@@ -5,15 +5,44 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows | macOS | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
-**Burn it. Design it. Shelve it.** A free, open-source mix-CD studio that runs on your own computer.
-Website: **[spindle-dk8.pages.dev](https://spindle-dk8.pages.dev/)**
+**Burn it. Design it. Shelve it.** A free, open-source mix-CD studio for Windows, macOS and Linux.
 
-![Spindle's playlist builder with the capacity meter](site/img/build.webp)
+<p align="center">
+  <a href="https://spindle-dk8.pages.dev/"><img src="docs/demo.gif" width="800"
+     alt="Spindle in use: building a playlist, leveling the volume, trying cover templates, opening the 3D jewel case and burning the disc"></a>
+</p>
 
-Build a playlist from your own audio files with an exact capacity meter, level the volume, and burn an
-Audio CD (with CD-Text) or an MP3 CD. Then design the case in the Art Studio: front cover, back tray card
-with spines, an optional booklet and the disc face. Check it in a 3D jewel case and print a PDF at exact
-size. Every disc you make goes on the Shelf, so you can burn another copy later.
+<p align="center">
+  <a href="https://github.com/QuiteFrosty/Spindle/releases/latest"><b>Download</b></a> ·
+  <a href="https://spindle-dk8.pages.dev/">Website</a> ·
+  <a href="https://spindle-dk8.pages.dev/guides/">Guides</a>
+</p>
+
+Make a mix CD the way it should feel: pick songs from your own music, watch an exact capacity meter fill to the
+second, even out the volume so nothing jumps, and burn an Audio CD (with track names via CD-Text) or an MP3 CD.
+Then design the case: front cover, back tray card with spines, booklet and disc label, built from your playlist
+and album art. Check it in a 3D jewel case and print it at exact size. Every disc you make goes on the Shelf, so
+you can burn another copy later.
+
+### Why Spindle
+
+- **Discs that play everywhere.** Disc-at-once burning with CD-Text (cdrdao, ImgBurn), the 2-second pregap the CD standard requires,
+  and warnings about CD-RWs and too-short tracks.
+- **Even volume.** EBU R128 loudness leveling per track or per album, at streaming (−14 LUFS) or car (−11 LUFS)
+  levels, with a true-peak limiter only when needed.
+- **Covers that fit.** Five templates, layers, film looks and textures, and a print PDF with bleed and crop marks
+  that matches the editor exactly.
+- **Gapless mixes.** Trim, fade and preview the transition between any two songs.
+- **Private.** Everything runs on your computer. No account, no uploads, no internet needed.
+
+### Guides
+
+- [How to burn a music CD on Windows 11](https://spindle-dk8.pages.dev/guides/burn-music-cd-windows-11/)
+- [How to burn an audio CD on a Mac](https://spindle-dk8.pages.dev/guides/burn-cd-mac/)
+- [How to make a mix CD that plays everywhere](https://spindle-dk8.pages.dev/guides/make-a-mix-cd/)
+- [CD jewel case insert sizes, and how to print them](https://spindle-dk8.pages.dev/guides/cd-jewel-case-insert-size/)
+
+### How it's built
 
 Spindle has two parts:
 
